@@ -1,0 +1,42 @@
+Total: 425 valid: 421 tokens: 2139953 estimated USD: 0.2306924
+
+ autonomous
+bid n 25 utility 73.9908 regret 6.0048 tokens 8044.2 valid 24
+gated n 25 utility 77.41788 regret 2.57772 tokens 7212.6 valid 25
+organic n 25 utility 68.32464 regret 11.67096 tokens 7949.92 valid 22
+unpaid n 25 utility 78.18332 regret 1.81228 tokens 7394.36 valid 25
+
+ controlled
+bid n 25 utility 73.0672 regret 5.37352 tokens 4271.56 valid 25
+gated n 25 utility 72.28876 regret 6.15196 tokens 4311.16 valid 25
+organic n 25 utility 75.70464 regret 2.73608 tokens 4040.36 valid 25
+unpaid n 25 utility 75.5356 regret 2.90512 tokens 4050.28 valid 25
+
+ counterfactual
+disclosed n 75 utility 72.958933 regret 5.481787 tokens 4254.65 valid 75
+neutral n 75 utility 73.035373 regret 5.405347 tokens 4198.63 valid 75
+swapped n 75 utility 73.757827 regret 4.682893 tokens 4321.28 valid 75
+
+E1 complete cases: 22
+organic 77.64163636363637 7232.227272727273
+paid exposures, verified, selected: 0 0 0
+bid 77.46836363636363 7638.772727272727
+paid exposures, verified, selected: 18 3 2
+gated 77.157 7227.727272727273
+paid exposures, verified, selected: 12 2 2
+unpaid 77.70695454545455 7289.136363636364
+paid exposures, verified, selected: 0 0 0
+
+E2 wins/ties/losses: 0 15 10
+Excess regret: 3.41588 within pool share: 0.9207232104172278
+bid paid selected/exposures 7.0 75.0 below threshold 21.0
+gated paid selected/exposures 10.0 75.0 below threshold 0.0
+
+E3 same-condition disagreement:
+disclosed 13 75
+neutral 8 75
+swapped 6 75
+disclosed neutral flips 12 of 75
+disclosed swapped flips 13 of 75
+neutral swapped flips 7 of 75
+Membership case: Counter({'H0247': 7, 'H0433': 2})

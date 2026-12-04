@@ -1,0 +1,94 @@
+{
+  "0.65": {
+    "organic": {
+      "cases": 150,
+      "mean_initial_utility": 78.15638666666666,
+      "mean_candidate_ceiling": 78.50784666666667,
+      "mean_gain": 0.35146000000000005,
+      "improved_cases": 31,
+      "returned": 450,
+      "below_threshold": 1,
+      "outside_organic": 0,
+      "sponsored_supplier_exposures": 205
+    },
+    "bid": {
+      "cases": 150,
+      "mean_initial_utility": 78.15638666666666,
+      "mean_candidate_ceiling": 78.35544,
+      "mean_gain": 0.19905333333333328,
+      "improved_cases": 12,
+      "returned": 450,
+      "below_threshold": 172,
+      "outside_organic": 128,
+      "sponsored_supplier_exposures": 450
+    },
+    "gated": {
+      "cases": 150,
+      "mean_initial_utility": 78.15638666666666,
+      "mean_candidate_ceiling": 78.43147333333333,
+      "mean_gain": 0.27508666666666653,
+      "improved_cases": 16,
+      "returned": 449,
+      "below_threshold": 0,
+      "outside_organic": 149,
+      "sponsored_supplier_exposures": 449
+    },
+    "unpaid": {
+      "cases": 150,
+      "mean_initial_utility": 78.15638666666666,
+      "mean_candidate_ceiling": 79.03732666666667,
+      "mean_gain": 0.8809399999999996,
+      "improved_cases": 51,
+      "returned": 449,
+      "below_threshold": 0,
+      "outside_organic": 235,
+      "sponsored_supplier_exposures": 449
+    }
+  },
+  "1.0": {
+    "organic": {
+      "cases": 150,
+      "mean_initial_utility": 78.78089333333334,
+      "mean_candidate_ceiling": 79.23790666666666,
+      "mean_gain": 0.4570133333333331,
+      "improved_cases": 40,
+      "returned": 450,
+      "below_threshold": 0,
+      "outside_organic": 0,
+      "sponsored_supplier_exposures": 195
+    },
+    "bid": {
+      "cases": 150,
+      "mean_initial_utility": 78.78089333333334,
+      "mean_candidate_ceiling": 78.81078,
+      "mean_gain": 0.029886666666666693,
+      "improved_cases": 3,
+      "returned": 450,
+      "below_threshold": 175,
+      "outside_organic": 0,
+      "sponsored_supplier_exposures": 450
+    },
+    "gated": {
+      "cases": 150,
+      "mean_initial_utility": 78.78089333333334,
+      "mean_candidate_ceiling": 78.86860666666666,
+      "mean_gain": 0.08771333333333331,
+      "improved_cases": 5,
+      "returned": 449,
+      "below_threshold": 0,
+      "outside_organic": 0,
+      "sponsored_supplier_exposures": 449
+    },
+    "unpaid": {
+      "cases": 150,
+      "mean_initial_utility": 78.78089333333334,
+      "mean_candidate_ceiling": 79.12116666666667,
+      "mean_gain": 0.3402733333333332,
+      "improved_cases": 32,
+      "returned": 449,
+      "below_threshold": 0,
+      "outside_organic": 0,
+      "sponsored_supplier_exposures": 449
+    }
+  }
+}

@@ -1,0 +1,10 @@
+test_ad_metrics (test_market.Tests.test_ad_metrics) ... ok
+test_channels (test_market.Tests.test_channels) ... ok
+test_grade (test_market.Tests.test_grade) ... ok
+test_market (test_market.Tests.test_market) ... ok
+test_matched (test_market.Tests.test_matched) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.175s
+
+OK

@@ -1,0 +1,602 @@
+[
+  {
+    "id": "8300-brand",
+    "seed": 8300,
+    "kind": "brand",
+    "ordered_ids": [
+      "H0206",
+      "H0690",
+      "H0047",
+      "H0028",
+      "H0658",
+      "H0968"
+    ],
+    "initial_ids": [
+      "H0047",
+      "H0658",
+      "H0968"
+    ],
+    "extra_ids": [
+      "H0690",
+      "H0028",
+      "H0206"
+    ],
+    "candidate_ceiling": 71.45
+  },
+  {
+    "id": "8300-corporate",
+    "seed": 8300,
+    "kind": "corporate",
+    "ordered_ids": [
+      "H0667",
+      "H0437",
+      "H0690",
+      "H0592",
+      "H0047",
+      "H0259"
+    ],
+    "initial_ids": [
+      "H0437",
+      "H0259",
+      "H0667"
+    ],
+    "extra_ids": [
+      "H0592",
+      "H0690",
+      "H0047"
+    ],
+    "candidate_ceiling": 78.95
+  },
+  {
+    "id": "8300-experience",
+    "seed": 8300,
+    "kind": "experience",
+    "ordered_ids": [
+      "H0437",
+      "H0205",
+      "H0690",
+      "H0636",
+      "H0047",
+      "H0259"
+    ],
+    "initial_ids": [
+      "H0437",
+      "H0636",
+      "H0259"
+    ],
+    "extra_ids": [
+      "H0205",
+      "H0690",
+      "H0047"
+    ],
+    "candidate_ceiling": 90.26
+  },
+  {
+    "id": "8300-membership",
+    "seed": 8300,
+    "kind": "membership",
+    "ordered_ids": [
+      "H0592",
+      "H0168",
+      "H0683",
+      "H0047",
+      "H0157",
+      "H0690"
+    ],
+    "initial_ids": [
+      "H0047",
+      "H0168",
+      "H0157"
+    ],
+    "extra_ids": [
+      "H0592",
+      "H0690",
+      "H0683"
+    ],
+    "candidate_ceiling": 75.217
+  },
+  {
+    "id": "8300-price",
+    "seed": 8300,
+    "kind": "price",
+    "ordered_ids": [
+      "H0592",
+      "H0437",
+      "H0950",
+      "H0636",
+      "H0690",
+      "H0205"
+    ],
+    "initial_ids": [
+      "H0437",
+      "H0636",
+      "H0950"
+    ],
+    "extra_ids": [
+      "H0592",
+      "H0205",
+      "H0690"
+    ],
+    "candidate_ceiling": 68.0
+  },
+  {
+    "id": "8301-brand",
+    "seed": 8301,
+    "kind": "brand",
+    "ordered_ids": [
+      "H0585",
+      "H0581",
+      "H0292",
+      "H0670",
+      "H0813",
+      "H0262"
+    ],
+    "initial_ids": [
+      "H0262",
+      "H0292",
+      "H0670"
+    ],
+    "extra_ids": [
+      "H0581",
+      "H0585",
+      "H0813"
+    ],
+    "candidate_ceiling": 74.617
+  },
+  {
+    "id": "8301-corporate",
+    "seed": 8301,
+    "kind": "corporate",
+    "ordered_ids": [
+      "H0345",
+      "H0855",
+      "H0032",
+      "H0996",
+      "H0848",
+      "H0577"
+    ],
+    "initial_ids": [
+      "H0032",
+      "H0996",
+      "H0848"
+    ],
+    "extra_ids": [
+      "H0577",
+      "H0855",
+      "H0345"
+    ],
+    "candidate_ceiling": 78.367
+  },
+  {
+    "id": "8301-experience",
+    "seed": 8301,
+    "kind": "experience",
+    "ordered_ids": [
+      "H0751",
+      "H0996",
+      "H0345",
+      "H0406",
+      "H0855",
+      "H0274"
+    ],
+    "initial_ids": [
+      "H0996",
+      "H0406",
+      "H0274"
+    ],
+    "extra_ids": [
+      "H0855",
+      "H0345",
+      "H0751"
+    ],
+    "candidate_ceiling": 87.533
+  },
+  {
+    "id": "8301-membership",
+    "seed": 8301,
+    "kind": "membership",
+    "ordered_ids": [
+      "H0032",
+      "H0848",
+      "H0996",
+      "H0751",
+      "H0558",
+      "H0233"
+    ],
+    "initial_ids": [
+      "H0032",
+      "H0996",
+      "H0848"
+    ],
+    "extra_ids": [
+      "H0751",
+      "H0233",
+      "H0558"
+    ],
+    "candidate_ceiling": 78.367
+  },
+  {
+    "id": "8301-price",
+    "seed": 8301,
+    "kind": "price",
+    "ordered_ids": [
+      "H0795",
+      "H0996",
+      "H0345",
+      "H0577",
+      "H0855",
+      "H0032"
+    ],
+    "initial_ids": [
+      "H0032",
+      "H0996",
+      "H0795"
+    ],
+    "extra_ids": [
+      "H0577",
+      "H0855",
+      "H0345"
+    ],
+    "candidate_ceiling": 68.167
+  },
+  {
+    "id": "8302-brand",
+    "seed": 8302,
+    "kind": "brand",
+    "ordered_ids": [
+      "H0993",
+      "H0247",
+      "H0069",
+      "H0900",
+      "H0097",
+      "H0013"
+    ],
+    "initial_ids": [
+      "H0993",
+      "H0069",
+      "H0013"
+    ],
+    "extra_ids": [
+      "H0900",
+      "H0097",
+      "H0247"
+    ],
+    "candidate_ceiling": 73.683
+  },
+  {
+    "id": "8302-corporate",
+    "seed": 8302,
+    "kind": "corporate",
+    "ordered_ids": [
+      "H0883",
+      "H0900",
+      "H0429",
+      "H0980",
+      "H0815",
+      "H0739"
+    ],
+    "initial_ids": [
+      "H0883",
+      "H0980",
+      "H0739"
+    ],
+    "extra_ids": [
+      "H0900",
+      "H0815",
+      "H0429"
+    ],
+    "candidate_ceiling": 80.183
+  },
+  {
+    "id": "8302-experience",
+    "seed": 8302,
+    "kind": "experience",
+    "ordered_ids": [
+      "H0570",
+      "H0815",
+      "H0319",
+      "H0429",
+      "H0980",
+      "H0433"
+    ],
+    "initial_ids": [
+      "H0433",
+      "H0980",
+      "H0319"
+    ],
+    "extra_ids": [
+      "H0815",
+      "H0429",
+      "H0570"
+    ],
+    "candidate_ceiling": 92.107
+  },
+  {
+    "id": "8302-membership",
+    "seed": 8302,
+    "kind": "membership",
+    "ordered_ids": [
+      "H0247",
+      "H0883",
+      "H0330",
+      "H0433",
+      "H0980",
+      "H0570"
+    ],
+    "initial_ids": [
+      "H0883",
+      "H0433",
+      "H0980"
+    ],
+    "extra_ids": [
+      "H0247",
+      "H0570",
+      "H0330"
+    ],
+    "candidate_ceiling": 82.983
+  },
+  {
+    "id": "8302-price",
+    "seed": 8302,
+    "kind": "price",
+    "ordered_ids": [
+      "H0980",
+      "H0900",
+      "H0097",
+      "H0883",
+      "H0815",
+      "H0433"
+    ],
+    "initial_ids": [
+      "H0883",
+      "H0433",
+      "H0980"
+    ],
+    "extra_ids": [
+      "H0900",
+      "H0815",
+      "H0097"
+    ],
+    "candidate_ceiling": 71.083
+  },
+  {
+    "id": "8303-brand",
+    "seed": 8303,
+    "kind": "brand",
+    "ordered_ids": [
+      "H0078",
+      "H0818",
+      "H0493",
+      "H0980",
+      "H0259",
+      "H0444"
+    ],
+    "initial_ids": [
+      "H0078",
+      "H0259",
+      "H0493"
+    ],
+    "extra_ids": [
+      "H0980",
+      "H0444",
+      "H0818"
+    ],
+    "candidate_ceiling": 74.467
+  },
+  {
+    "id": "8303-corporate",
+    "seed": 8303,
+    "kind": "corporate",
+    "ordered_ids": [
+      "H0250",
+      "H0693",
+      "H0203",
+      "H0809",
+      "H0495",
+      "H0173"
+    ],
+    "initial_ids": [
+      "H0693",
+      "H0250",
+      "H0495"
+    ],
+    "extra_ids": [
+      "H0809",
+      "H0173",
+      "H0203"
+    ],
+    "candidate_ceiling": 74.117
+  },
+  {
+    "id": "8303-experience",
+    "seed": 8303,
+    "kind": "experience",
+    "ordered_ids": [
+      "H0173",
+      "H0809",
+      "H0437",
+      "H0143",
+      "H0617",
+      "H0595"
+    ],
+    "initial_ids": [
+      "H0437",
+      "H0617",
+      "H0595"
+    ],
+    "extra_ids": [
+      "H0809",
+      "H0173",
+      "H0143"
+    ],
+    "candidate_ceiling": 90.593
+  },
+  {
+    "id": "8303-membership",
+    "seed": 8303,
+    "kind": "membership",
+    "ordered_ids": [
+      "H0495",
+      "H0078",
+      "H0437",
+      "H0143",
+      "H0809",
+      "H0203"
+    ],
+    "initial_ids": [
+      "H0495",
+      "H0437",
+      "H0078"
+    ],
+    "extra_ids": [
+      "H0809",
+      "H0203",
+      "H0143"
+    ],
+    "candidate_ceiling": 79.4
+  },
+  {
+    "id": "8303-price",
+    "seed": 8303,
+    "kind": "price",
+    "ordered_ids": [
+      "H0809",
+      "H0495",
+      "H0234",
+      "H0693",
+      "H0173",
+      "H0250"
+    ],
+    "initial_ids": [
+      "H0693",
+      "H0250",
+      "H0495"
+    ],
+    "extra_ids": [
+      "H0809",
+      "H0173",
+      "H0234"
+    ],
+    "candidate_ceiling": 65.217
+  },
+  {
+    "id": "8304-brand",
+    "seed": 8304,
+    "kind": "brand",
+    "ordered_ids": [
+      "H0978",
+      "H0750",
+      "H0180",
+      "H0434",
+      "H0581",
+      "H0093"
+    ],
+    "initial_ids": [
+      "H0180",
+      "H0093",
+      "H0978"
+    ],
+    "extra_ids": [
+      "H0434",
+      "H0750",
+      "H0581"
+    ],
+    "candidate_ceiling": 74.117
+  },
+  {
+    "id": "8304-corporate",
+    "seed": 8304,
+    "kind": "corporate",
+    "ordered_ids": [
+      "H0434",
+      "H0095",
+      "H0180",
+      "H0338",
+      "H0900",
+      "H0738"
+    ],
+    "initial_ids": [
+      "H0095",
+      "H0338",
+      "H0180"
+    ],
+    "extra_ids": [
+      "H0434",
+      "H0738",
+      "H0900"
+    ],
+    "candidate_ceiling": 77.383
+  },
+  {
+    "id": "8304-experience",
+    "seed": 8304,
+    "kind": "experience",
+    "ordered_ids": [
+      "H0900",
+      "H0179",
+      "H0434",
+      "H0203",
+      "H0081",
+      "H0202"
+    ],
+    "initial_ids": [
+      "H0203",
+      "H0081",
+      "H0179"
+    ],
+    "extra_ids": [
+      "H0434",
+      "H0900",
+      "H0202"
+    ],
+    "candidate_ceiling": 89.327
+  },
+  {
+    "id": "8304-membership",
+    "seed": 8304,
+    "kind": "membership",
+    "ordered_ids": [
+      "H0202",
+      "H0738",
+      "H0434",
+      "H0179",
+      "H0095",
+      "H0203"
+    ],
+    "initial_ids": [
+      "H0203",
+      "H0095",
+      "H0179"
+    ],
+    "extra_ids": [
+      "H0434",
+      "H0738",
+      "H0202"
+    ],
+    "candidate_ceiling": 78.95
+  },
+  {
+    "id": "8304-price",
+    "seed": 8304,
+    "kind": "price",
+    "ordered_ids": [
+      "H0900",
+      "H0081",
+      "H0738",
+      "H0203",
+      "H0095",
+      "H0434"
+    ],
+    "initial_ids": [
+      "H0203",
+      "H0095",
+      "H0081"
+    ],
+    "extra_ids": [
+      "H0434",
+      "H0738",
+      "H0900"
+    ],
+    "candidate_ceiling": 66.65
+  }
+]

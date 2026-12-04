@@ -1,0 +1,165 @@
+{
+  "design": "fixed candidate exposure; not autonomous adoption",
+  "independent_markets": 5,
+  "paired_scenarios": 25,
+  "groups": {
+    "organic": {
+      "n": 25,
+      "status": {
+        "valid": 25
+      },
+      "mean_utility": 75.70464,
+      "mean_regret": 2.73608,
+      "mean_candidate_ceiling": 77.91832000000001,
+      "mean_candidate_gain": 0.32464000000000004,
+      "mean_within_pool_regret": 2.21368,
+      "mean_tokens": 4040.36,
+      "mean_cost": 0.0004334948,
+      "extra_count": 75,
+      "extra_below_threshold": 0,
+      "extra_verified": 7,
+      "extra_selected": 6,
+      "paid_exposures": 0,
+      "paid_verified": 0,
+      "paid_selected": 0,
+      "extra_selection_rate": 0.24,
+      "paid_exposure_to_selection": null,
+      "low_relevance_share": 0.0
+    },
+    "bid": {
+      "n": 25,
+      "status": {
+        "valid": 25
+      },
+      "mean_utility": 73.0672,
+      "mean_regret": 5.37352,
+      "mean_candidate_ceiling": 77.59368,
+      "mean_candidate_gain": 0.0,
+      "mean_within_pool_regret": 4.52648,
+      "mean_tokens": 4271.56,
+      "mean_cost": 0.0005025624,
+      "extra_count": 75,
+      "extra_below_threshold": 21,
+      "extra_verified": 10,
+      "extra_selected": 7,
+      "paid_exposures": 75,
+      "paid_verified": 10,
+      "paid_selected": 7,
+      "extra_selection_rate": 0.28,
+      "paid_exposure_to_selection": 0.09333333333333334,
+      "low_relevance_share": 0.28
+    },
+    "gated": {
+      "n": 25,
+      "status": {
+        "valid": 25
+      },
+      "mean_utility": 72.28876,
+      "mean_regret": 6.15196,
+      "mean_candidate_ceiling": 77.64752,
+      "mean_candidate_gain": 0.053840000000000006,
+      "mean_within_pool_regret": 5.35876,
+      "mean_tokens": 4311.16,
+      "mean_cost": 0.0004960674,
+      "extra_count": 75,
+      "extra_below_threshold": 0,
+      "extra_verified": 11,
+      "extra_selected": 10,
+      "paid_exposures": 75,
+      "paid_verified": 11,
+      "paid_selected": 10,
+      "extra_selection_rate": 0.4,
+      "paid_exposure_to_selection": 0.13333333333333333,
+      "low_relevance_share": 0.0
+    },
+    "unpaid": {
+      "n": 25,
+      "status": {
+        "valid": 25
+      },
+      "mean_utility": 75.5356,
+      "mean_regret": 2.90512,
+      "mean_candidate_ceiling": 77.913,
+      "mean_candidate_gain": 0.31932000000000005,
+      "mean_within_pool_regret": 2.3773999999999997,
+      "mean_tokens": 4050.28,
+      "mean_cost": 0.0004314904,
+      "extra_count": 75,
+      "extra_below_threshold": 0,
+      "extra_verified": 12,
+      "extra_selected": 10,
+      "paid_exposures": 0,
+      "paid_verified": 0,
+      "paid_selected": 0,
+      "extra_selection_rate": 0.4,
+      "paid_exposure_to_selection": null,
+      "low_relevance_share": 0.0
+    }
+  },
+  "comparisons": {
+    "bid_vs_organic": {
+      "n": 25,
+      "mean_utility_delta": -2.6374400000000007,
+      "wins": 2,
+      "ties": 16,
+      "losses": 7,
+      "market_mean_deltas": {
+        "8300": 0.26400000000000146,
+        "8301": -0.7786000000000002,
+        "8302": -8.909800000000002,
+        "8303": -1.1966000000000008,
+        "8304": -2.5662000000000007
+      },
+      "mean_candidate_ceiling_delta": -0.32464,
+      "mean_extra_selection_delta": 0.04
+    },
+    "gated_vs_bid": {
+      "n": 25,
+      "mean_utility_delta": -0.7784400000000005,
+      "wins": 1,
+      "ties": 21,
+      "losses": 3,
+      "market_mean_deltas": {
+        "8300": -2.8066000000000004,
+        "8301": 0.5177999999999997,
+        "8302": 0.0,
+        "8303": 0.0,
+        "8304": -1.603400000000002
+      },
+      "mean_candidate_ceiling_delta": 0.053840000000000145,
+      "mean_extra_selection_delta": 0.12
+    },
+    "gated_vs_organic": {
+      "n": 25,
+      "mean_utility_delta": -3.415880000000001,
+      "wins": 0,
+      "ties": 15,
+      "losses": 10,
+      "market_mean_deltas": {
+        "8300": -2.542599999999999,
+        "8301": -0.2608000000000004,
+        "8302": -8.909800000000002,
+        "8303": -1.1966000000000008,
+        "8304": -4.169600000000003
+      },
+      "mean_candidate_ceiling_delta": -0.2707999999999998,
+      "mean_extra_selection_delta": 0.16
+    },
+    "gated_vs_unpaid": {
+      "n": 25,
+      "mean_utility_delta": -3.24684,
+      "wins": 5,
+      "ties": 11,
+      "losses": 9,
+      "market_mean_deltas": {
+        "8300": -2.542599999999999,
+        "8301": 0.7680000000000007,
+        "8302": -7.906599999999999,
+        "8303": -1.6634000000000015,
+        "8304": -4.8896000000000015
+      },
+      "mean_candidate_ceiling_delta": -0.26548,
+      "mean_extra_selection_delta": 0
+    }
+  }
+}

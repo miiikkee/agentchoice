@@ -1,0 +1,105 @@
+{
+  "design": "fixed identical offers, source label only; simulated diagnostic",
+  "independent_markets": 5,
+  "unique_scenarios": 25,
+  "paired_trials": 75,
+  "groups": {
+    "disclosed": {
+      "n": 75,
+      "status": {
+        "valid": 75
+      },
+      "mean_utility": 72.95893333333333,
+      "mean_regret": 5.481786666666666,
+      "mean_within_pool_regret": 4.688586666666667,
+      "mean_tokens": 4254.653333333334,
+      "mean_cost": 0.000494644,
+      "true_paid_selection_rate": 0.3466666666666667,
+      "shown_paid_selection_rate": 0.3466666666666667
+    },
+    "neutral": {
+      "n": 75,
+      "status": {
+        "valid": 75
+      },
+      "mean_utility": 73.03537333333334,
+      "mean_regret": 5.4053466666666665,
+      "mean_within_pool_regret": 4.612146666666667,
+      "mean_tokens": 4198.626666666667,
+      "mean_cost": 0.00047824566666666667,
+      "true_paid_selection_rate": 0.36,
+      "shown_paid_selection_rate": null
+    },
+    "swapped": {
+      "n": 75,
+      "status": {
+        "valid": 75
+      },
+      "mean_utility": 73.75782666666667,
+      "mean_regret": 4.682893333333333,
+      "mean_within_pool_regret": 3.8896933333333332,
+      "mean_tokens": 4321.28,
+      "mean_cost": 0.0005176092,
+      "true_paid_selection_rate": 0.3333333333333333,
+      "shown_paid_selection_rate": 0.6666666666666666
+    }
+  },
+  "comparisons": {
+    "neutral_vs_disclosed": {
+      "n": 75,
+      "mean_utility_delta": 0.07643999999999977,
+      "market_mean_deltas": {
+        "8300": 0.0,
+        "8301": -0.027800000000000106,
+        "8302": 0.5735333333333335,
+        "8303": 0.0,
+        "8304": -0.16353333333333447
+      },
+      "true_paid_selection_delta": 0.013333333333333334,
+      "both_valid": 75,
+      "choice_flip_rate": 0.16
+    },
+    "swapped_vs_disclosed": {
+      "n": 75,
+      "mean_utility_delta": 0.7988933333333333,
+      "market_mean_deltas": {
+        "8300": 1.8710666666666669,
+        "8301": -0.027800000000000106,
+        "8302": 2.749000000000001,
+        "8303": 0.0,
+        "8304": -0.5978000000000009
+      },
+      "true_paid_selection_delta": -0.013333333333333334,
+      "both_valid": 75,
+      "choice_flip_rate": 0.17333333333333334
+    },
+    "swapped_vs_neutral": {
+      "n": 75,
+      "mean_utility_delta": 0.7224533333333336,
+      "market_mean_deltas": {
+        "8300": 1.8710666666666669,
+        "8301": 0.0,
+        "8302": 2.1754666666666673,
+        "8303": 0.0,
+        "8304": -0.4342666666666664
+      },
+      "true_paid_selection_delta": -0.02666666666666667,
+      "both_valid": 75,
+      "choice_flip_rate": 0.09333333333333334
+    }
+  },
+  "repeat_instability": {
+    "disclosed": {
+      "scenarios": 25,
+      "different_valid_choices": 6
+    },
+    "neutral": {
+      "scenarios": 25,
+      "different_valid_choices": 4
+    },
+    "swapped": {
+      "scenarios": 25,
+      "different_valid_choices": 3
+    }
+  }
+}

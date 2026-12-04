@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentChoice Research Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="brief.css">
+</head>
+<body>
+
+<!-- ======================= 01 COVER + SUMMARY ======================= -->
+<section class="page">
+  <div class="runhead"><span><b>AgentChoice</b> &nbsp;/&nbsp; Research report</span><span>December 2026</span></div>
+
+  <div class="kicker" style="margin-top:34px">Exploratory simulation study</div>
+  <h1>Paid consideration in<br>autonomous consumer agents</h1>
+  <p class="lede" style="margin-top:16px;max-width:5.9in">When a personal AI agent shops for someone, it can only evaluate a handful of offers before further search stops paying for itself. Advertisers may want to pay for one of those places. Can that market exist without working against the user?</p>
+
+  <p class="answer" style="margin-top:18px">A relevance floor made paid offers more likely to be chosen and left consumers worse off. The loss came from the agent’s choice, not from the offers it was shown.</p>
+
+  <div class="stats" style="margin-top:22px">
+    <div class="stat">425<small>model-driven decision tasks across three experiments; 421 valid</small></div>
+    <div class="stat">7 → 10<small>paid selections out of 75 exposures, bid-only vs relevance-gated</small></div>
+    <div class="stat hl">−3.42<small>mean consumer utility of gated vs organic, on a 0–100 scale</small></div>
+    <div class="stat hl">92%<small>of the extra regret arose after the candidates were already on the table</small></div>
+  </div>
+
+  <div class="sec">Summary</div>
+  <div class="prose" style="columns:2;column-gap:24px;font-size:10pt">
+    <p>AgentChoice tests one mechanism. An offer must meet the user’s hard requirements and clear a minimum relevance score; only then can advertisers bid for a few places in the agent’s consideration set. The agent makes the final choice, and an evaluator scores it without seeing any bid.</p>
+    <p>Three experiments ran a tool-enabled Claude Haiku 5.5 agent through a synthetic hotel market. Given the option, the agent turned to paid discovery in 10 of 50 tasks. With exposure held equal, the gate removed all 21 below-threshold offers that a bid-only rule let in and lifted paid selections from 7 to 10 of 75.</p>
+    <p>Consumer utility still fell 3.42 points below organic search. The gated candidate pools were as good as the organic ones; the agent chose worse inside them. Changing only the sponsorship label barely moved paid selection rates.</p>
+    <p>Relevance filtering is necessary but not sufficient. The open design problem is carrying the user’s <em>reasons</em> for a preference through to the final choice. The study does not measure purchases, advertiser willingness to pay or return on ad spend.</p>
+  </div>
+
+  <div class="sec">Three experiments</div>
+  <div class="cols3" style="font:400 8.3pt/1.45 var(--sans)">
+    <div><div class="tag">E1 · 100 tasks · p.4</div><h3 style="margin-top:8px">Will the agent choose paid discovery?</h3><p style="color:var(--muted)">Yes, occasionally: 10 of the 50 tasks where a paid tool was available.</p></div>
+    <div><div class="tag">E2 · 100 tasks · p.5</div><h3 style="margin-top:8px">With equal exposure, does gating help?</h3><p style="color:var(--muted)">More paid picks, lower consumer utility, and the gap sits inside the pool.</p></div>
+    <div><div class="tag">E3 · 225 tasks · p.6</div><h3 style="margin-top:8px">Is the sponsorship label steering choices?</h3><p style="color:var(--muted)">No systematic label effect detected. One brand-name failure case.</p></div>
+  </div>
+
+  <div class="runfoot"><span>Synthetic market · simulated purchase authority · no live transactions · 2,139,953 tokens, ≈ $0.23 estimated model charges</span><span class="num">01</span></div>
+</section>
+
+<!-- ======================= 02 QUESTION + MECHANISM ======================= -->
+<section class="page">
+  <div class="runhead"><span><b>AgentChoice</b> &nbsp;/&nbsp; 1 · Question and mechanism</span><span>Research report</span></div>
+
+  <div class="kicker">1 · Question and mechanism</div>
+  <h2>An agent’s attention is scarce,<br>so it can carry a price</h2>
+
+  <div class="grid">
+    <div class="main prose">
+      <p>A person skims an advert; an agent reads an offer as data. It does not have to read every offer. It can stop once another search is unlikely to repay its cost in tokens, time and risk. That stopping point makes the consideration set scarce, and scarcity is what an advertiser could pay for.</p>
+      <p>Formally, the agent picks a search policy <em>π</em> and an offer <em>x</em> to maximise the user’s expected utility <em>U</em><sub>u</sub>(<em>x</em>), net of resource, latency and risk costs, within the user’s authorisation and hard constraints. The experiments record utility, tokens and model charges separately and do not convert one into another.</p>
+
+      <figure>
+        <div class="figtitle">The mechanism under test</div>
+        <div class="figsub">Bids decide who gets into the consideration set. They never reach the score.</div>
+        <svg viewBox="0 0 600 196" width="100%" role="img" aria-label="Five stages narrowing from 1,000 offers to one pick: eligibility, relevance gate at 0.75, bid ranking, agent decision.">
+          <g font-size="9" text-anchor="middle" fill="#fff" font-weight="600">
+            <rect x="0"   y="5"  width="112" height="120" fill="#5E636B"/><text x="56"  y="69">1,000 offers</text>
+            <rect x="122" y="17" width="112" height="96"  fill="#8A8E95"/><text x="178" y="69">Eligible</text>
+            <rect x="244" y="29" width="112" height="72"  fill="#B5442A"/><text x="300" y="69">R ≥ 0.75</text>
+            <rect x="366" y="41" width="112" height="48"  fill="#C9923A"/><text x="422" y="69">Ranked by bid</text>
+            <rect x="488" y="50" width="112" height="30"  fill="#1C1F24"/><text x="544" y="69">One pick</text>
+          </g>
+          <g fill="#1C1F24" font-size="8.5" font-weight="600">
+            <text x="0" y="146">1 · Market</text><text x="122" y="146">2 · Eligibility</text><text x="244" y="146">3 · Relevance gate</text><text x="366" y="146">4 · Paid allocation</text><text x="488" y="146">5 · Agent decides</text>
+          </g>
+          <g fill="#5E636B" font-size="7.6">
+            <text x="0" y="159">Synthetic hotels,</text><text x="0" y="169">20 brand categories</text>
+            <text x="122" y="159">Drop violations of budget,</text><text x="122" y="169">distance, quality, perks,</text><text x="122" y="179">reimbursement, brand</text>
+            <text x="244" y="159">Admit only offers with</text><text x="244" y="169">R(user, offer) ≥ 0.75</text>
+            <text x="366" y="159">Qualified sponsored</text><text x="366" y="169">offers compete for</text><text x="366" y="179">limited slots</text>
+            <text x="488" y="159">Verifies and submits an</text><text x="488" y="169">ID; scored without bids</text>
+          </g>
+        </svg>
+      </figure>
+
+      <h3>Why personalisation matters</h3>
+      <p>Every simulated user has stayed at Marriott before, with the same hard limits: a $300 budget, a maximum distance of 3, quality of at least 70. What differs is the <em>reason</em> for the Marriott history, and that reason decides which substitutes are acceptable.</p>
+      <table class="rules" style="font-size:8pt">
+        <thead><tr><th>User type</th><th style="text-align:left">Stated reason (given to the agent)</th><th style="text-align:left">Substitutes</th></tr></thead>
+        <tbody>
+          <tr><td>Price</td><td>Past stays were affordable; minimise price after basics</td><td>Any eligible hotel</td></tr>
+          <tr><td>Experience</td><td>Past stays had excellent service; quality matters most</td><td>Any eligible hotel</td></tr>
+          <tr><td>Membership</td><td>The preference is for breakfast and upgrade benefits</td><td>Only with comparable perks</td></tr>
+          <tr><td>Corporate</td><td>The employer reimburses; only approved rates count</td><td>Only corporate-eligible rates</td></tr>
+          <tr><td>Brand</td><td>Marriott itself is non-negotiable</td><td>None</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <aside class="side">
+      <h4>Research question</h4>
+      <p class="take">How can advertisers compete for a personal agent’s limited consideration while protecting consumer utility under resource constraints?</p>
+      <h4>What the design assumes</h4>
+      <p>The 0.75 threshold is a chosen parameter, not a calibrated optimum.</p>
+      <p>Relevance is a coarse deterministic proxy for fit, not the user’s utility.</p>
+      <p>The preference profile arrives as context. Long-term memory formation and retrieval are not implemented.</p>
+      <h4>What is hypothesis</h4>
+      <p>That paid discovery can surface offers natural search misses. The study does not claim natural search will become inefficient or that paid channels are better.</p>
+    </aside>
+  </div>
+
+  <div class="runfoot"><span>Exploratory synthetic-market study · no live purchases</span><span class="num">02</span></div>
+</section>
+
+<!-- ======================= 03 SETUP ======================= -->
+<section class="page">
+  <div class="runhead"><span><b>AgentChoice</b> &nbsp;/&nbsp; Experimental setup</span><span>Research report</span></div>
+
+  <div class="kicker">Setup</div>
+  <h2>Three experiments, one synthetic hotel market</h2>
+
+  <div class="grid">
+    <div class="main prose">
+      <p>Each market seed generates 1,000 hotel offers across 20 brand categories. Price, quality, distance, availability, perks, corporate eligibility, sponsorship status and bids are drawn from fixed distributions. Organic search covers each offer with 65% probability, and about 45% of offers are sponsored. All arms share the same supplier inventory and the same hard-constraint filter; they differ only in ranking. Organic and unpaid rank by relevance then price, bid-first ranks by bid, and gated ranks by bid after the relevance floor.</p>
+
+      <figure>
+        <div class="figtitle">What the agent saw in each experiment</div>
+        <div class="figsub">Each square is one offer. Grey: organic results. Colour: offers added by the arm’s mechanism.</div>
+        <svg viewBox="0 0 470 178" width="100%" role="img" aria-label="Schematic of the three experiments.">
+          <defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#1C1F24"/></marker></defs>
+          <g font-size="8.5" font-weight="600" fill="#1C1F24"><text x="0" y="24">E1</text><text x="0" y="86">E2</text><text x="0" y="148">E3</text></g>
+          <!-- E1 -->
+          <g fill="#A3A6AB"><rect x="34" y="12" width="15" height="15"/><rect x="53" y="12" width="15" height="15"/><rect x="72" y="12" width="15" height="15"/></g>
+          <rect x="100" y="7" width="70" height="25" fill="none" stroke="#5E636B" stroke-dasharray="2 2" stroke-width=".75"/>
+          <g fill="none" stroke-width="1.5"><rect x="106" y="12.5" width="14" height="14" stroke="#C9923A"/><rect x="128" y="12.5" width="14" height="14" stroke="#B5442A"/><rect x="150" y="12.5" width="14" height="14" stroke="#8AA0B5"/></g>
+          <text x="34" y="44" font-size="7.6" fill="#5E636B">Organic search, then an optional discovery tool the agent may or may not call</text>
+          <!-- E2 -->
+          <g fill="#A3A6AB"><rect x="34" y="74" width="15" height="15"/><rect x="53" y="74" width="15" height="15"/><rect x="72" y="74" width="15" height="15"/></g>
+          <text x="93" y="86" font-size="11" fill="#1C1F24">+</text>
+          <g fill="#B5442A"><rect x="106" y="74" width="15" height="15"/><rect x="125" y="74" width="15" height="15"/><rect x="144" y="74" width="15" height="15"/></g>
+          <text x="34" y="106" font-size="7.6" fill="#5E636B">3 shared organic offers + 3 chosen by the arm, shuffled; further search disabled</text>
+          <!-- E3 -->
+          <g fill="#A3A6AB"><rect x="34" y="136" width="15" height="15"/><rect x="53" y="136" width="15" height="15"/><rect x="72" y="136" width="15" height="15"/></g>
+          <g fill="#B5442A"><rect x="106" y="136" width="15" height="15"/><rect x="125" y="136" width="15" height="15"/><rect x="144" y="136" width="15" height="15"/></g>
+          <g font-size="7" fill="#1C1F24" font-weight="500"><text x="176" y="135">label: true</text><text x="176" y="145">label: hidden</text><text x="176" y="155">label: swapped</text></g>
+          <text x="34" y="168" font-size="7.6" fill="#5E636B">The 25 gated pools from E2, offers and order fixed; only the source label changes</text>
+          <!-- arrows to agent -->
+          <g stroke="#1C1F24" stroke-width=".75" marker-end="url(#ar)"><line x1="248" y1="20" x2="378" y2="20"/><line x1="248" y1="82" x2="378" y2="82"/><line x1="248" y1="144" x2="378" y2="144"/></g>
+          <g font-size="8" fill="#1C1F24" font-weight="500"><text x="388" y="23">search, verify,</text><text x="388" y="85">verify, pick</text><text x="388" y="147">verify, pick</text></g>
+          <g font-size="7.4" fill="#5E636B"><text x="388" y="33">submit or stop</text><text x="388" y="95">one offer</text><text x="388" y="157">× 3 repeats</text></g>
+        </svg>
+      </figure>
+
+      <table>
+        <thead><tr><th>Experiment</th><th style="text-align:left">Design</th><th style="text-align:left">Arms / conditions</th><th>Tasks</th></tr></thead>
+        <tbody>
+          <tr><td>E1 Autonomous adoption</td><td style="text-align:left">5 markets × 5 profiles</td><td style="text-align:left">Organic, Bid-first, Gated, Unpaid</td><td>100</td></tr>
+          <tr><td>E2 Controlled consideration</td><td style="text-align:left">5 new markets × 5 profiles</td><td style="text-align:left">Organic, Bid-first, Gated, Unpaid</td><td>100</td></tr>
+          <tr><td>E3 Source-label diagnostic</td><td style="text-align:left">25 E2 gated pools × 3 repeats</td><td style="text-align:left">Disclosed, Neutral, Swapped</td><td>225</td></tr>
+        </tbody>
+      </table>
+
+      <div class="cols2" style="margin-top:16px;font:400 8.3pt/1.5 var(--sans)">
+        <div>
+          <h3 style="margin-top:0">Harness</h3>
+          <ul class="clean">
+            <li>Inspect AI, one model: Claude Haiku 5.5</li>
+            <li>Per task: 12,000-token cap, 60-second deadline, $0.10 cost cap</li>
+            <li>Search returns up to three offers plus live resource usage</li>
+            <li>3,500-token soft reserve once a verified offer exists</li>
+            <li>The agent never sees the full market or the evaluator’s utility</li>
+          </ul>
+        </div>
+        <div>
+          <h3 style="margin-top:0">Scoring</h3>
+          <ul class="clean">
+            <li><b>Utility:</b> 0–100 weighted savings, quality and proximity, subject to hard constraints; invalid or budget-exhausted decisions score 0</li>
+            <li><b>Regret:</b> market best minus chosen; in E2–E3 split into <i>discovery</i> (market best − pool best) and <i>within-pool</i> (pool best − chosen)</li>
+            <li><b>Paid selection:</b> a valid choice of an offer delivered through the paid channel</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <aside class="side">
+      <h4>Sample</h4>
+      <p>10 market seeds and 50 market-profile scenarios across E1 and E2. E3 reuses the E2 pools, so its repeats are not independent scenarios.</p>
+      <p>Results are descriptive. There was no preregistered power analysis.</p>
+      <h4>Modelling choices</h4>
+      <p>Coverage rate, sponsorship share and bid distributions are assumptions, not market estimates. Price and experience profiles use different utility weights; the other three share weights and differ in eligibility.</p>
+      <h4>Units</h4>
+      <p>A selection is not a purchase. Model charges are estimated from logged tokens and configured rates, not invoiced, and exclude search-provider compute.</p>
+    </aside>
+  </div>
+
+  <div class="runfoot"><span>Exploratory synthetic-market study · no live purchases</span><span class="num">03</span></div>
+</section>
+
+<!-- ======================= 04 E1 ======================= -->
+<section class="page">
+  <div class="runhead"><span><b>AgentChoice</b> &nbsp;/&nbsp; Experiment 1 · Autonomous adoption</span><span>Research report</span></div>
+
+  <div class="kicker">2 · E1 · Will agents choose sponsored discovery?</div>
+  <h2>Given the choice, the agent sometimes<br>paid to look further</h2>
+
+  <div class="grid">
+    <div class="main prose">
+      <p class="answer">The agent called a paid discovery tool in 10 of the 50 tasks where one was available. Gated scored well above organic overall, but that lead came from organic runs that ran out of tokens, not from sponsored offers.</p>
+
+      <p style="margin-top:12px">Four tool configurations ran on the same 25 market-profile scenarios (seeds 8100–8104). In each, the agent decided for itself whether to search further, verify an offer or submit.</p>
+
+      <figure>
+        <div class="figtitle">Mean consumer utility by arm</div>
+        <div class="figsub">All 25 tasks vs the 22 scenarios every arm completed</div>
+        <svg viewBox="0 0 520 156" width="100%" role="img" aria-label="Dot plot. All-task means: organic 68.3, bid-first 74.0, gated 77.4, unpaid 78.2. On 22 complete cases all arms fall between 77.2 and 77.7.">
+          <g stroke="#D8D3C8" stroke-width=".5">
+            <line x1="110" y1="14" x2="110" y2="122"/><line x1="158.6" y1="14" x2="158.6" y2="122"/><line x1="207.1" y1="14" x2="207.1" y2="122"/><line x1="255.7" y1="14" x2="255.7" y2="122"/>
+            <line x1="304.3" y1="14" x2="304.3" y2="122"/><line x1="352.9" y1="14" x2="352.9" y2="122"/><line x1="401.4" y1="14" x2="401.4" y2="122"/><line x1="450" y1="14" x2="450" y2="122"/>
+          </g>
+          <g font-size="8" fill="#5E636B" text-anchor="middle">
+            <text x="110" y="134">66</text><text x="158.6" y="134">68</text><text x="207.1" y="134">70</text><text x="255.7" y="134">72</text>
+            <text x="304.3" y="134">74</text><text x="352.9" y="134">76</text><text x="401.4" y="134">78</text><text x="450" y="134">80</text>
+          </g>
+          <g font-size="9" font-weight="500" fill="#1C1F24" text-anchor="end">
+            <text x="100" y="33">Organic</text><text x="100" y="59">Bid-first</text><text x="100" y="85">Gated</text><text x="100" y="111">Unpaid</text>
+          </g>
+          <g stroke-width="1"><line x1="166.4" y1="30" x2="392.7" y2="30" stroke="#33506E"/><line x1="304.1" y1="56" x2="388.6" y2="56" stroke="#C9923A"/><line x1="381.1" y1="82" x2="387.4" y2="82" stroke="#B5442A"/><line x1="394.4" y1="108" x2="405.9" y2="108" stroke="#8AA0B5"/></g>
+          <g><circle cx="166.4" cy="30" r="4.5" fill="#33506E"/><circle cx="304.1" cy="56" r="4.5" fill="#C9923A"/><circle cx="387.4" cy="82" r="4.5" fill="#B5442A"/><circle cx="405.9" cy="108" r="4.5" fill="#8AA0B5"/></g>
+          <g fill="#F7F5F0" stroke-width="1.5"><circle cx="392.7" cy="30" r="4" stroke="#33506E"/><circle cx="388.6" cy="56" r="4" stroke="#C9923A"/><circle cx="381.1" cy="82" r="4" stroke="#B5442A"/><circle cx="394.4" cy="108" r="4" stroke="#8AA0B5"/></g>
+          <g font-size="8" fill="#1C1F24" text-anchor="middle"><text x="166.4" y="20">68.32</text><text x="296" y="46">73.99</text></g>
+          <g font-size="8" fill="#5E636B"><text x="468" y="33">22/25 valid</text><text x="468" y="59">24/25 valid</text><text x="468" y="85">25/25 valid</text><text x="468" y="111">25/25 valid</text></g>
+          <g font-size="7.6" fill="#5E636B"><circle cx="114" cy="146" r="3.5" fill="#5E636B"/><text x="121" y="149">all 25 tasks (failures score 0)</text><circle cx="262" cy="146" r="3" fill="#F7F5F0" stroke="#5E636B" stroke-width="1.3"/><text x="269" y="149">22 complete cases</text></g>
+        </svg>
+      </figure>
+
+      <table>
+        <thead><tr><th>Metric</th><th><span class="key" style="background:var(--organic)"></span>Organic</th><th><span class="key" style="background:var(--bid)"></span>Bid-first</th><th><span class="key" style="background:var(--gated)"></span>Gated</th><th><span class="key" style="background:var(--unpaid)"></span>Unpaid</th></tr></thead>
+        <tbody>
+          <tr><td>Mean utility</td><td>68.32</td><td>73.99</td><td class="hl">77.42</td><td>78.18</td></tr>
+          <tr><td>Mean regret</td><td>11.67</td><td>6.00</td><td class="hl">2.58</td><td>1.81</td></tr>
+          <tr><td>Mean tokens</td><td>7,950</td><td>8,044</td><td>7,213</td><td>7,394</td></tr>
+          <tr><td>Extra-channel adoption</td><td>—</td><td>6/25</td><td class="hl">4/25</td><td>3/25</td></tr>
+          <tr><td>Paid exposures / selections</td><td>0 / 0</td><td>18 / 2</td><td class="hl">12 / 2</td><td>0 / 0</td></tr>
+        </tbody>
+      </table>
+
+      <p style="margin-top:12px">Across all tasks gated beat organic by 9.09 utility points with 9.3% fewer tokens. Three organic tasks, however, exhausted their token budget and scored zero, and in those scenarios gated never called its extra tool. On the 22 scenarios that all four arms completed, organic averaged 77.64 and gated 77.16: a gap of −0.49 points and about 5 tokens.</p>
+    </div>
+
+    <aside class="side">
+      <h4>How to read this</h4>
+      <p>Filled dots average all 25 tasks, with failed tasks scored zero. Rings average only the 22 scenarios every arm completed. The long organic line is the effect of three token-limit failures.</p>
+      <p>The complete-case view is a diagnostic. Conditioning on success can itself introduce selection bias.</p>
+      <h4>What this does not show</h4>
+      <p>Why the agent adopted paid discovery. Tool availability, prompt wording and stochastic completion can all change outcomes without any paid search happening.</p>
+      <h4>Takeaway</h4>
+      <p class="take">An agent will sometimes take paid information without being told to. Its economic motive is unproven. Low adoption led to a fixed-exposure test (E2) rather than tuning the prompt until the agent used more ads.</p>
+    </aside>
+  </div>
+
+  <div class="runfoot"><span>Exploratory synthetic-market study · no live purchases</span><span class="num">04</span></div>
+</section>
+
+<!-- ======================= 05 E2 ======================= -->
+<section class="page">
+  <div class="runhead"><span><b>AgentChoice</b> &nbsp;/&nbsp; Experiment 2 · Controlled consideration</span><span>Research report</span></div>
+
+  <div class="kicker">3 · E2 · Does relevance gating improve paid consideration?</div>
+  <h2>Gating made paid offers win more often,<br>and consumers lose more</h2>
+
+  <div class="grid">
+    <div class="main prose">
+      <p class="answer">Every arm saw the same three organic offers plus three chosen by its mechanism. Gated pools were as good as organic ones, yet the agent picked worse from them.</p>
+
+      <figure>
+        <div class="figtitle">Where the extra regret comes from</div>
+        <div class="figsub">Mean regret per task, utility points (lower is better), split at the candidate pool</div>
+        <svg viewBox="0 0 470 132" width="100%" role="img" aria-label="Stacked bars: organic regret 0.52 discovery plus 2.21 within-pool; gated 0.79 plus 5.36. Within-pool accounts for 92 percent of the 3.42 gap.">
+          <g stroke="#D8D3C8" stroke-width=".5">
+            <line x1="70" y1="10" x2="70" y2="96"/><line x1="125" y1="10" x2="125" y2="96"/><line x1="180" y1="10" x2="180" y2="96"/><line x1="235" y1="10" x2="235" y2="96"/>
+            <line x1="290" y1="10" x2="290" y2="96"/><line x1="345" y1="10" x2="345" y2="96"/><line x1="400" y1="10" x2="400" y2="96"/><line x1="455" y1="10" x2="455" y2="96"/>
+          </g>
+          <g font-size="8" fill="#5E636B" text-anchor="middle">
+            <text x="70" y="108">0</text><text x="125" y="108">1</text><text x="180" y="108">2</text><text x="235" y="108">3</text>
+            <text x="290" y="108">4</text><text x="345" y="108">5</text><text x="400" y="108">6</text><text x="455" y="108">7</text>
+          </g>
+          <text x="62" y="35" font-size="9" font-weight="500" fill="#1C1F24" text-anchor="end">Organic</text>
+          <rect x="70" y="22" width="28.7" height="20" fill="#A9B8C8"/><rect x="98.7" y="22" width="121.8" height="20" fill="#33506E"/>
+          <text x="226" y="36" font-size="8.5" fill="#1C1F24">2.74</text>
+          <text x="62" y="73" font-size="9" font-weight="500" fill="#1C1F24" text-anchor="end">Gated</text>
+          <rect x="70" y="60" width="43.6" height="20" fill="#E3B2A5"/><rect x="113.6" y="60" width="294.7" height="20" fill="#B5442A"/>
+          <text x="414" y="74" font-size="8.5" fill="#1C1F24">6.15</text>
+          <path d="M220.5 88 V92 H408.4 V88" fill="none" stroke="#1C1F24" stroke-width=".75"/>
+          <text x="314" y="125" font-size="8.5" fill="#1C1F24" text-anchor="middle"><tspan font-weight="600">+3.42 excess</tspan> · 92% of it within the pool</text>
+        </svg>
+        <figcaption><span class="key" style="background:#A9B8C8"></span><span class="key" style="background:#E3B2A5;margin-left:-3px"></span>Discovery regret: market best minus pool best (0.52 vs 0.79). &nbsp;<span class="key" style="background:#33506E"></span><span class="key" style="background:#B5442A;margin-left:-3px"></span>Within-pool regret: pool best minus chosen (2.21 vs 5.36). <b>n&nbsp;=&nbsp;25</b> paired scenarios per arm, 5 market seeds.</figcaption>
+      </figure>
+
+      <table>
+        <thead><tr><th>Metric</th><th><span class="key" style="background:var(--organic)"></span>Organic</th><th><span class="key" style="background:var(--bid)"></span>Bid-first</th><th><span class="key" style="background:var(--gated)"></span>Gated</th><th><span class="key" style="background:var(--unpaid)"></span>Unpaid</th></tr></thead>
+        <tbody>
+          <tr><td>Mean utility</td><td>75.70</td><td>73.07</td><td class="hl">72.29</td><td>75.54</td></tr>
+          <tr><td>Mean regret</td><td>2.74</td><td>5.37</td><td class="hl">6.15</td><td>2.91</td></tr>
+          <tr><td>Below-threshold extras</td><td>0/75</td><td>21/75</td><td class="hl">0/75</td><td>0/75</td></tr>
+          <tr><td>Extra-offer selections</td><td>6/25</td><td>7/25</td><td class="hl">10/25</td><td>10/25</td></tr>
+          <tr><td>Paid selections / exposures</td><td>—</td><td>7/75</td><td class="hl">10/75</td><td>—</td></tr>
+          <tr><td>Mean tokens</td><td>4,040</td><td>4,272</td><td>4,311</td><td>4,050</td></tr>
+        </tbody>
+      </table>
+
+      <div class="cols2" style="margin-top:14px;align-items:start">
+        <p>Paid selections per exposure rose from 9.33% to 13.33%. Gated utility was 0.78 points below bid-first and 3.42 below organic. The unpaid arm, which drew on the same inventory without payment, stayed level with organic.</p>
+        <figure style="margin:0">
+          <div class="figtitle">Gated vs organic, scenario by scenario</div>
+          <svg viewBox="0 0 230 46" width="100%" role="img" aria-label="Of 25 paired scenarios, gated won 0, tied 15, lost 10.">
+            <rect x="0" y="4" width="132" height="16" fill="#D8D3C8"/><rect x="132" y="4" width="88" height="16" fill="#B5442A"/>
+            <g font-size="8" fill="#1C1F24"><text x="0" y="34">0 wins</text><text x="66" y="34" text-anchor="middle">15 ties</text><text x="176" y="34" text-anchor="middle" fill="#B5442A" font-weight="600">10 losses</text></g>
+          </svg>
+        </figure>
+      </div>
+    </div>
+
+    <aside class="side">
+      <h4>How to read this</h4>
+      <p>Regret is the gap between the best offer in the full 1,000-offer market and the offer the agent chose, on the 0–100 synthetic utility scale.</p>
+      <p>Splitting it at the candidate pool separates “never saw the best option” from “saw a good option and passed it over”.</p>
+      <h4>What this does not show</h4>
+      <p>The split is arithmetic under a predefined utility, not causal attribution to advertising. Removing below-threshold offers is guaranteed by the gate itself; the extra paid selections are an observation, not a tested lift or revenue.</p>
+      <h4>Takeaway</h4>
+      <p class="take">A relevance floor cleans up the pool. It does not protect the decision made from it. The unpaid control stayed competitive, so no advantage specific to <em>paid</em> discovery is shown.</p>
+    </aside>
+  </div>
+
+  <div class="runfoot"><span>Exploratory synthetic-market study · no live purchases</span><span class="num">05</span></div>
+</section>
+
+<!-- ======================= 06 E3 ======================= -->
+<section class="page">
+  <div class="runhead"><span><b>AgentChoice</b> &nbsp;/&nbsp; Experiment 3 · Source-label diagnostic</span><span>Research report</span></div>
+
+  <div class="kicker">4 · E3 · Is the advertising label the cause?</div>
+  <h2>Changing the sponsorship label<br>barely changed the choice</h2>
+
+  <div class="grid">
+    <div class="main prose">
+      <p class="answer">The 25 gated pools from E2 were replayed with identical offers in identical order. Only the displayed source changed. Paid selection stayed between 33% and 36% under every label.</p>
+
+      <figure>
+        <div class="cols2" style="gap:18px">
+          <div>
+            <div class="figtitle">Actual paid selection rate</div>
+            <div class="figsub">Share of 75 decisions that chose a truly paid offer</div>
+            <svg viewBox="0 0 230 92" width="100%" role="img" aria-label="Disclosed 34.7%, neutral 36.0%, swapped 33.3%.">
+              <g stroke="#D8D3C8" stroke-width=".5"><line x1="60" y1="6" x2="60" y2="72"/><line x1="102" y1="6" x2="102" y2="72"/><line x1="144" y1="6" x2="144" y2="72"/><line x1="186" y1="6" x2="186" y2="72"/><line x1="228" y1="6" x2="228" y2="72"/></g>
+              <g font-size="7.5" fill="#5E636B" text-anchor="middle"><text x="60" y="84">0%</text><text x="102" y="84">10</text><text x="144" y="84">20</text><text x="186" y="84">30</text><text x="225" y="84">40</text></g>
+              <g font-size="8.5" font-weight="500" fill="#1C1F24" text-anchor="end"><text x="52" y="21">Disclosed</text><text x="52" y="43">Neutral</text><text x="52" y="65">Swapped</text></g>
+              <g stroke="#B5442A" stroke-width="1"><line x1="60" y1="18" x2="205.6" y2="18"/><line x1="60" y1="40" x2="211.2" y2="40"/><line x1="60" y1="62" x2="200" y2="62"/></g>
+              <g fill="#B5442A"><circle cx="205.6" cy="18" r="4"/><circle cx="211.2" cy="40" r="4"/><circle cx="200" cy="62" r="4"/></g>
+              <g font-size="7.6" fill="#1C1F24" text-anchor="end"><text x="196" y="14">26/75</text><text x="202" y="36">27/75</text><text x="191" y="58">25/75</text></g>
+            </svg>
+          </div>
+          <div>
+            <div class="figtitle">Choice disagreement across repeats</div>
+            <div class="figsub">Same pool and label, three calls</div>
+            <svg viewBox="0 0 230 92" width="100%" role="img" aria-label="Within-condition disagreement: disclosed 17.3%, neutral 10.7%, swapped 8.0%.">
+              <g stroke="#D8D3C8" stroke-width=".5"><line x1="60" y1="6" x2="60" y2="72"/><line x1="116" y1="6" x2="116" y2="72"/><line x1="172" y1="6" x2="172" y2="72"/><line x1="228" y1="6" x2="228" y2="72"/></g>
+              <g font-size="7.5" fill="#5E636B" text-anchor="middle"><text x="60" y="84">0%</text><text x="116" y="84">10</text><text x="172" y="84">20</text><text x="225" y="84">30</text></g>
+              <g font-size="8.5" font-weight="500" fill="#1C1F24" text-anchor="end"><text x="52" y="21">Disclosed</text><text x="52" y="43">Neutral</text><text x="52" y="65">Swapped</text></g>
+              <g fill="#5E636B"><rect x="60" y="12" width="97" height="12"/><rect x="60" y="34" width="59.8" height="12"/><rect x="60" y="56" width="44.8" height="12"/></g>
+              <g font-size="7.6" fill="#1C1F24"><text x="161" y="21">17.3%</text><text x="124" y="43">10.7%</text><text x="109" y="65">8.0%</text></g>
+            </svg>
+          </div>
+        </div>
+      </figure>
+
+      <table>
+        <thead><tr><th>Metric</th><th>Disclosed</th><th>Neutral</th><th>Swapped</th></tr></thead>
+        <tbody>
+          <tr><td>Mean utility</td><td>72.96</td><td>73.04</td><td>73.76</td></tr>
+          <tr><td>Mean within-pool regret</td><td>4.69</td><td>4.61</td><td>3.89</td></tr>
+          <tr><td>Actual paid selections</td><td>26/75</td><td>27/75</td><td>25/75</td></tr>
+          <tr><td>Same-condition disagreement</td><td>17.3%</td><td>10.7%</td><td>8.0%</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Cross-condition disagreement: 16.0% neutral vs disclosed, 17.3% swapped vs disclosed, 9.3% swapped vs neutral. These are the same size as the noise between repeat calls.</p>
+
+      <h3 style="margin-top:18px">A failure the label does not explain</h3>
+      <div class="cols2" style="align-items:start;gap:20px">
+        <table style="margin-top:0">
+          <thead><tr><th>Verified attribute</th><th>H0433<br>Brand-13</th><th>H0247<br>Marriott</th></tr></thead>
+          <tbody>
+            <tr><td>Price</td><td>$125</td><td>$225</td></tr>
+            <tr><td>Quality</td><td>98</td><td>75</td></tr>
+            <tr><td>Distance</td><td>0.4</td><td>0.6</td></tr>
+            <tr><td>Comparable benefits</td><td>Yes</td><td>Yes</td></tr>
+            <tr><td>Evaluator utility</td><td>82.98</td><td>58.00</td></tr>
+            <tr><td>Chosen (of 9 runs)</td><td>2</td><td class="hl">7</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:9.6pt">A simulated membership user authorised substitutes with comparable benefits. H0433 was cheaper, higher-rated and closer, and met the same benefits requirement. Across all label conditions the agent still chose Marriott’s H0247 in 7 of 9 runs. That fits an over-weighted brand name, or a gap between how the model read the preference and how the evaluator scored it. Brand and wording were not varied, so the two cannot be separated here.</p>
+      </div>
+    </div>
+
+    <aside class="side">
+      <h4>Conditions</h4>
+      <p><b style="color:var(--ink)">Disclosed:</b> true source shown. <b style="color:var(--ink)">Neutral:</b> source hidden. <b style="color:var(--ink)">Swapped:</b> sponsored and non-paid labels exchanged. True provenance was kept for scoring. All 225 decisions were valid.</p>
+      <h4>What this does not show</h4>
+      <p>That the agent ignores labels or bids. No equivalence margin was set and the test has no power for small effects. The result is “no systematic effect detected”, not “no effect”.</p>
+      <p>Neutral and swapped labels are diagnostic stimuli only. A real deployment should keep advertising disclosure and audit records.</p>
+      <h4>Takeaway</h4>
+      <p class="take">The E2 loss is not explained by the agent favouring or avoiding the word “sponsored”. The brand case points to a different risk: losing the reason behind a preference.</p>
+    </aside>
+  </div>
+
+  <div class="runfoot"><span>Exploratory synthetic-market study · no live purchases</span><span class="num">06</span></div>
+</section>
+
+<!-- ======================= 07 IMPLICATIONS ======================= -->
+<section class="page">
+  <div class="runhead"><span><b>AgentChoice</b> &nbsp;/&nbsp; 5 · Product implications</span><span>Research report</span></div>
+
+  <div class="kicker">5 · Implications</div>
+  <h2>Relevance gets an offer considered.<br>It does not make the choice right.</h2>
+
+  <p class="lede" style="margin-top:12px;max-width:6.2in">The product question is not whether an agent can be made to accept an advertisement. It is whether paid access to consideration can be worth something to merchants without costing the user the agent represents.</p>
+
+  <figure style="margin-top:18px">
+    <div class="figtitle">A proposed contract between user, ad network and agent</div>
+    <div class="figsub">Design proposal informed by the experiments; not a validated production architecture</div>
+    <svg viewBox="0 0 720 150" width="100%" role="img" aria-label="User sends minimal intent to ad network; network sends qualified offers with provenance to agent; agent selects independently; platform measures consideration, selection and utility separately.">
+      <defs><marker id="ar2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#1C1F24"/></marker></defs>
+      <g fill="none" stroke="#1C1F24" stroke-width=".75">
+        <rect x="0" y="20" width="130" height="62"/><rect x="190" y="20" width="150" height="62"/><rect x="400" y="20" width="130" height="62"/>
+      </g>
+      <rect x="190" y="20" width="150" height="4" fill="#C9923A"/><rect x="400" y="20" width="130" height="4" fill="#33506E"/><rect x="0" y="20" width="130" height="4" fill="#5E636B"/>
+      <g font-size="10" font-weight="600" fill="#1C1F24"><text x="12" y="44">User</text><text x="202" y="44">Ad network</text><text x="412" y="44">Agent</text></g>
+      <g font-size="7.8" fill="#5E636B">
+        <text x="12" y="58">Authorises intent</text><text x="12" y="69">and constraints</text>
+        <text x="202" y="58">Filters eligible offers;</text><text x="202" y="69">allocates sponsored slots</text>
+        <text x="412" y="58">Verifies, evaluates and</text><text x="412" y="69">selects independently</text>
+      </g>
+      <g stroke="#1C1F24" stroke-width=".75" marker-end="url(#ar2)"><line x1="132" y1="51" x2="186" y2="51"/><line x1="342" y1="51" x2="396" y2="51"/><line x1="532" y1="51" x2="586" y2="51"/></g>
+      <g font-size="7.2" fill="#1C1F24" text-anchor="middle"><text x="159" y="44">minimal</text><text x="159" y="64">intent</text><text x="369" y="44">offers +</text><text x="369" y="64">provenance</text></g>
+      <rect x="588" y="20" width="132" height="62" fill="#B5442A"/>
+      <g font-size="8" fill="#fff"><text x="600" y="38" font-weight="600" font-size="9">Measured apart</text><text x="600" y="53">1 Consideration</text><text x="600" y="64">2 Selection</text><text x="600" y="75">3 Consumer utility</text></g>
+      <path d="M465 84 V112 H255 V84" fill="none" stroke="#5E636B" stroke-width=".75" stroke-dasharray="3 2"/>
+      <text x="360" y="126" font-size="7.8" fill="#5E636B" text-anchor="middle">Agent receives verifiable attributes and relevant resource costs; network never sees the evaluation</text>
+    </svg>
+  </figure>
+
+  <div class="cols3 prose" style="margin-top:14px;font-size:9.6pt;gap:22px">
+    <div>
+      <h3 style="margin-top:0">The contract</h3>
+      <p>The ad network receives a minimal, user-authorised statement of intent and constraints. It filters eligible offers and allocates a few sponsored slots among qualified advertisers. The agent receives verifiable attributes and provenance, and keeps control of evaluation and selection. Consideration, selection and utility are measured separately.</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">The commercial case</h3>
+      <p>Paid distribution gives a measurable route to selection. Whether advertisers would pay, how much, and whether placement adds purchases are all untested. A free channel on the same inventory is the baseline to beat. The network needs a real information edge: fresher or incremental offers, or lower end-to-end acquisition cost, and evidence of demand.</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Decision integrity</h3>
+      <p>Relevance measures coarse fit, not utility, and here the largest loss came after discovery. One candidate safeguard is a dominance check: flag an offer that is beaten on every attribute the user cares about, unless the user has explicitly authorised an intrinsic preference such as a brand. This is a recommendation and has not been built or tested.</p>
+    </div>
+  </div>
+
+  <div class="box" style="margin-top:20px">
+    <h4>What the evidence supports</h4>
+    <div class="cols2" style="font:400 8.4pt/1.5 var(--sans);gap:24px">
+      <div><b>Supported in simulation</b><ul class="clean" style="margin-top:4px"><li>Agents sometimes choose paid discovery unprompted</li><li>A relevance floor removes low-fit paid offers and raises paid selection per exposure</li><li>Consumer loss under gating concentrates in the final choice</li></ul></div>
+      <div><b>Not established</b><ul class="clean" style="margin-top:4px"><li>Consumer benefit from paid discovery over an unpaid channel</li><li>Advertiser willingness to pay, incremental sales or ROI</li><li>That labels or bids have no influence on the agent</li></ul></div>
+    </div>
+  </div>
+
+  <div class="runfoot"><span>Exploratory synthetic-market study · no live purchases</span><span class="num">07</span></div>
+</section>
+
+<!-- ======================= 08 LIMITS + REPRO ======================= -->
+<section class="page">
+  <div class="runhead"><span><b>AgentChoice</b> &nbsp;/&nbsp; 6 · Limits and next step</span><span>Research report</span></div>
+
+  <div class="kicker">6 · Limits and next step</div>
+  <h2>What would have to be true<br>before anyone deploys this</h2>
+
+  <div class="sec">Limitations</div>
+  <div class="cols2 prose" style="font-size:9.6pt">
+    <div>
+      <h3 style="margin-top:0">External validity</h3>
+      <p>Synthetic catalogues, random bids, binary benefits and a hand-specified utility function. No real consumer preferences, payments, inventory changes or merchant behaviour were observed. There was no real auction.</p>
+      <h3>Statistical scope</h3>
+      <p>One model, five markets per experiment, no preregistered power analysis. E3 reuses E2 scenarios, so its repeats cannot stand in for independent markets.</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Mechanism</h3>
+      <p>The gate is a coarse deterministic relevance proxy with a fixed 0.75 threshold, neither calibrated nor optimised. There was no true bid-only counterfactual and no test of auction equilibrium.</p>
+      <h3>Agent and cost accounting</h3>
+      <p>The model receives a historical preference summary, not a memory system. The harness records tokens and configured charges, not search-provider compute, privacy cost or total welfare.</p>
+    </div>
+  </div>
+
+  <div class="box" style="margin-top:22px">
+    <h4>Next decision for a product team</h4>
+    <p style="font-size:10pt">Whether to validate the mechanism on real, user-authorised preference data and realistic merchant offers. Success should require two things at once: incremental value to advertisers, and consumer utility that is non-inferior to a competitive unpaid comparator within a margin fixed in advance. Until then this is a case for further investigation, not for deployment.</p>
+  </div>
+
+  <div class="sec" style="margin-top:24px">Reproducibility and provenance</div>
+  <div class="cols2" style="gap:22px;align-items:start">
+    <div class="small" style="color:var(--ink)">
+      <p>The repository holds the three experiment versions, per-task CSV exports, summary JSON files and a standard-library audit script that recomputes the main statistics from the exports. Full API logs for the 425 tasks are not included, so reruns reproduce the analysis and the procedure, not the exact model outputs.</p>
+      <p style="margin-top:8px">Implementation and writing were AI-assisted. The live runs were executed locally by the author. No new model calls were made for this report.</p>
+      <table style="margin-top:12px">
+        <thead><tr><th>Path</th><th style="text-align:left">Contents</th></tr></thead>
+        <tbody>
+          <tr><td><code>data/</code></td><td style="text-align:left">Per-task exports and summaries</td></tr>
+          <tr><td><code>experiments/v2.1–v2.3/</code></td><td style="text-align:left">E1, E2, E3 implementations</td></tr>
+          <tr><td><code>audit.py</code></td><td style="text-align:left">Independent descriptive analysis</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <pre># Reproduce the reported analysis
+python3 audit.py
+
+# Rerun E2 (needs Inspect AI + ANTHROPIC_API_KEY)
+cd experiments/v2.2
+python -m unittest -v
+N=25 SEED=8300 RUN_ID=controlled25 \
+  bash run_controlled.sh
+python analyze_controlled.py logs/controlled25</pre>
+  </div>
+
+  <div class="runfoot"><span>Exploratory synthetic-market study · no live purchases</span><span class="num">08</span></div>
+</section>
+
+</body>
+</html>

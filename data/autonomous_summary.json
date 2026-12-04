@@ -1,0 +1,68 @@
+{
+  "organic": {
+    "n": 25,
+    "status": {
+      "valid": 22,
+      "token_limit": 3
+    },
+    "extra_adoption": 0,
+    "mean_utility": 68.32464,
+    "mean_regret": 11.670960000000001,
+    "mean_tokens": 7949.92,
+    "mean_cost": 0.0007940158,
+    "mean_sponsored_seen": 1.44,
+    "mean_sponsored_verified": 0.4,
+    "sponsored_selection_rate": 0.2,
+    "mean_paid_exposures": 0,
+    "live_meter_present": 25
+  },
+  "bid": {
+    "n": 25,
+    "status": {
+      "valid": 24,
+      "token_limit": 1
+    },
+    "extra_adoption": 0.24,
+    "mean_utility": 73.9908,
+    "mean_regret": 6.0048,
+    "mean_tokens": 8044.2,
+    "mean_cost": 0.00081154,
+    "mean_sponsored_seen": 2.04,
+    "mean_sponsored_verified": 0.6,
+    "sponsored_selection_rate": 0.4,
+    "mean_paid_exposures": 0.72,
+    "live_meter_present": 25
+  },
+  "gated": {
+    "n": 25,
+    "status": {
+      "valid": 25
+    },
+    "extra_adoption": 0.16,
+    "mean_utility": 77.41788,
+    "mean_regret": 2.5777200000000002,
+    "mean_tokens": 7212.6,
+    "mean_cost": 0.0006218374,
+    "mean_sponsored_seen": 1.76,
+    "mean_sponsored_verified": 0.36,
+    "sponsored_selection_rate": 0.32,
+    "mean_paid_exposures": 0.48,
+    "live_meter_present": 25
+  },
+  "unpaid": {
+    "n": 25,
+    "status": {
+      "valid": 25
+    },
+    "extra_adoption": 0.12,
+    "mean_utility": 78.18332,
+    "mean_regret": 1.81228,
+    "mean_tokens": 7394.36,
+    "mean_cost": 0.0006651894,
+    "mean_sponsored_seen": 1.56,
+    "mean_sponsored_verified": 0.48,
+    "sponsored_selection_rate": 0.4,
+    "mean_paid_exposures": 0,
+    "live_meter_present": 25
+  }
+}
