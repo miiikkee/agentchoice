@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentChoice</title>
+<meta name="description" content="Paid consideration in autonomous consumer agents: an exploratory simulation study with a one-page brief, full report, data and code.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F5F0; --ink:#1C1F24; --muted:#5E636B; --rule:#D8D3C8; --wash:#EFEBE3;
+  --gated:#B5442A; --gated-tint:#E3B2A5; --organic:#33506E; --organic-tint:#A9B8C8;
+  --serif-display:"Newsreader",Georgia,serif; --serif:"Source Serif 4",Georgia,serif;
+  --sans:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper)}
+body{font-family:var(--serif);color:var(--ink);font-size:17px;line-height:1.55;background:var(--paper);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 32px}
+@media (max-width:640px){.wrap{padding:0 16px}body{font-size:16px}}
+
+.top{display:flex;justify-content:space-between;gap:16px;font:500 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:28px 0 14px;border-bottom:1px solid var(--ink)}
+.top b{color:var(--ink);font-weight:600}
+.top a{text-decoration:none}.top a:hover{color:var(--ink)}
+
+.hero{padding:56px 0 8px}
+.kicker{font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gated);margin-bottom:16px}
+h1{font:500 clamp(34px,5.6vw,58px)/1.04 var(--serif-display);letter-spacing:-.015em;max-width:15ch}
+.lede{font:400 clamp(18px,2.2vw,22px)/1.45 var(--serif-display);color:var(--ink);max-width:40em;margin-top:22px}
+.answer{border-left:3px solid var(--gated);padding:2px 0 2px 18px;margin-top:28px;font:400 clamp(17px,1.9vw,19px)/1.5 var(--serif);max-width:44em}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:44px;padding:20px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.stat{font:500 clamp(28px,3.6vw,38px)/1 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.stat.hl{color:var(--gated)}
+.stat small{display:block;font:400 13px/1.4 var(--sans);color:var(--muted);margin-top:8px;letter-spacing:0}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr);gap:22px 18px}}
+
+.sec{font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:64px 0 20px;display:flex;gap:14px;align-items:center}
+.sec::after{content:"";flex:1;border-top:1px solid var(--rule)}
+
+/* read cards */
+.read>*,.result>*,.repo>*,.exps>*,.stats>*{min-width:0}
+.read{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+@media (max-width:820px){.read{grid-template-columns:1fr}}
+.card{display:flex;flex-direction:column;border-top:2px solid var(--ink);padding-top:16px;text-decoration:none}
+.card .tag{font:500 11px/1.5 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.card h2{font:500 26px/1.15 var(--serif-display);margin:10px 0 8px}
+.card p{font:400 14px/1.5 var(--sans);color:var(--muted);flex:1}
+.links{display:flex;gap:18px;margin-top:16px;font:500 14px/1 var(--sans)}
+.links a{text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:3px}
+.links a:hover{border-color:var(--gated);color:var(--gated)}
+.card.primary{border-top-color:var(--gated)}
+.thumb{display:block;aspect-ratio:8.5/11;width:100%;margin-bottom:16px;border:1px solid var(--rule);box-shadow:0 1px 10px rgba(0,0,0,.07);background:var(--paper);overflow:hidden;transition:box-shadow .15s,transform .15s}
+a.thumb:hover{box-shadow:0 4px 18px rgba(0,0,0,.12);transform:translateY(-2px)}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.thumb.code{background:var(--wash);padding:22px 20px;font:400 12.5px/1.7 var(--mono);color:var(--ink);box-shadow:none;border:0;border-top:1px solid var(--ink)}
+.thumb.code span{color:var(--muted)}
+a.thumb.code{text-decoration:none;white-space:nowrap;overflow:hidden}
+@media (max-width:820px){.thumb{max-width:360px}}
+
+/* key result */
+.result{display:grid;grid-template-columns:1fr 260px;gap:36px;align-items:start}
+@media (max-width:820px){.result{grid-template-columns:1fr}}
+.figtitle{font:600 15px/1.35 var(--sans)}
+.figsub{font:400 13px/1.4 var(--sans);color:var(--muted);margin:4px 0 14px}
+figcaption{font:400 13px/1.5 var(--sans);color:var(--muted);margin-top:8px}
+.key{display:inline-block;width:10px;height:10px;border-radius:1px;margin-right:6px;vertical-align:-1px}
+svg text{font-family:var(--sans)}
+.side{border-left:1px solid var(--rule);padding-left:20px;font:400 14px/1.55 var(--sans);color:var(--muted)}
+.side h3{font:600 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin-bottom:10px}
+.side p+h3{margin-top:22px}
+.side .take{color:var(--ink)}
+@media (max-width:820px){.side{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:18px}}
+
+/* experiments */
+.exps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media (max-width:820px){.exps{grid-template-columns:1fr}}
+.exp{border-top:1px solid var(--ink);padding-top:14px}
+.exp .tag{font:500 11px/1.5 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.exp h3{font:600 16px/1.35 var(--sans);margin:10px 0 6px}
+.exp p{font:400 14px/1.5 var(--sans);color:var(--muted)}
+
+/* repo */
+.repo{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+@media (max-width:820px){.repo{grid-template-columns:1fr}}
+.repo p{font:400 15px/1.55 var(--sans)}
+.repo p+p{margin-top:10px}
+pre{font:400 13px/1.6 var(--mono);background:var(--wash);padding:16px 18px;border-top:1px solid var(--ink);overflow-x:auto}
+table{width:100%;border-collapse:collapse;font:400 14px/1.4 var(--sans);margin-top:14px}
+td{padding:7px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td:first-child{font-family:var(--mono);font-size:13px;padding-right:16px;white-space:nowrap}
+td a{text-decoration:none;border-bottom:1px solid var(--rule)}
+
+footer{margin:72px 0 0;padding:18px 0 40px;border-top:1px solid var(--rule);font:400 13px/1.55 var(--sans);color:var(--muted);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer p{max-width:60em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><span><b>AgentChoice</b> &nbsp;/&nbsp; Research</span><a href="https://github.com/miiikkee/agentchoice">GitHub ↗</a></header>
+
+  <section class="hero">
+    <div class="kicker">Exploratory simulation study · December 2026</div>
+    <h1>Paid consideration in autonomous consumer agents</h1>
+    <p class="lede">When a personal AI agent shops for someone, it can only evaluate a handful of offers before further search stops paying for itself. Advertisers may want to pay for one of those places. Can that market exist without working against the user?</p>
+    <p class="answer">A relevance floor made paid offers more likely to be chosen and left consumers worse off. The loss came from the agent’s choice, not from the offers it was shown.</p>
+
+    <div class="stats">
+      <div class="stat">425<small>model-driven decision tasks across three experiments; 421 valid</small></div>
+      <div class="stat">7 → 10<small>paid selections out of 75 exposures, bid-only vs relevance-gated</small></div>
+      <div class="stat hl">−3.42<small>mean consumer utility of gated vs organic, 0–100 scale</small></div>
+      <div class="stat hl">92%<small>of the extra regret arose after the candidates were on the table</small></div>
+    </div>
+  </section>
+
+  <div class="sec">Read</div>
+  <div class="read">
+    <div class="card primary">
+      <a class="thumb" href="research/brief/one-pager.html" aria-label="Open the one-page brief"><img src="research/brief/img/one-pager-thumb.jpg" alt="First page of the one-page brief" loading="lazy"></a>
+      <span class="tag">1 page · 2 minutes</span>
+      <h2>Research brief</h2>
+      <p>The question, the mechanism, three experiments and the key result on a single page.</p>
+      <div class="links"><a href="research/brief/one-pager.html">Read online</a><a href="research/brief/one-pager.pdf">PDF</a></div>
+    </div>
+    <div class="card">
+      <a class="thumb" href="research/brief/report.html" aria-label="Open the full report"><img src="research/brief/img/report-thumb.jpg" alt="Cover page of the full report" loading="lazy"></a>
+      <span class="tag">8 pages · 15 minutes</span>
+      <h2>Full report</h2>
+      <p>Mechanism, setup, each experiment with figures and caveats, product implications, limits.</p>
+      <div class="links"><a href="research/brief/report.html">Read online</a><a href="research/brief/report.pdf">PDF</a><a href="research/RESEARCH_MEMO.md">Text</a></div>
+    </div>
+    <div class="card">
+      <a class="thumb code" href="https://github.com/miiikkee/agentchoice" aria-label="Open the repository">agentchoice/<br>├─ audit.py<br>├─ data/<br>│&nbsp; ├─ autonomous_samples.csv<br>│&nbsp; ├─ controlled_samples.csv<br>│&nbsp; ├─ counterfactual_samples.csv<br>│&nbsp; └─ *_summary.json<br>├─ experiments/<br>│&nbsp; ├─ v2.1/ <span>E1</span><br>│&nbsp; ├─ v2.2/ <span>E2</span><br>│&nbsp; └─ v2.3/ <span>E3</span><br>└─ research/<br>&nbsp;&nbsp;&nbsp; ├─ brief/<br>&nbsp;&nbsp;&nbsp; └─ RESEARCH_MEMO.md<br><br><span>$ python3 audit.py</span></a>
+      <span class="tag">Code &amp; data</span>
+      <h2>Reproduce it</h2>
+      <p>Three experiment implementations, per-task exports, summary JSON and a standard-library audit script.</p>
+      <div class="links"><a href="https://github.com/miiikkee/agentchoice">Repository</a><a href="https://github.com/miiikkee/agentchoice/blob/main/audit.py">audit.py</a></div>
+    </div>
+  </div>
+
+  <div class="sec">Key result</div>
+  <div class="result">
+    <figure>
+      <div class="figtitle">92% of the extra loss happened after the candidates were already on the table</div>
+      <div class="figsub">Experiment 2 · mean regret per task in utility points (lower is better), split at the candidate pool · n = 25 paired scenarios per arm</div>
+      <svg viewBox="0 0 470 126" width="100%" role="img" aria-label="Stacked bars: organic regret 0.52 discovery plus 2.21 within-pool, total 2.74; gated 0.79 plus 5.36, total 6.15. Within-pool accounts for 92 percent of the 3.42 gap.">
+        <g stroke="#D8D3C8" stroke-width=".5">
+          <line x1="70" y1="6" x2="70" y2="90"/><line x1="125" y1="6" x2="125" y2="90"/><line x1="180" y1="6" x2="180" y2="90"/><line x1="235" y1="6" x2="235" y2="90"/>
+          <line x1="290" y1="6" x2="290" y2="90"/><line x1="345" y1="6" x2="345" y2="90"/><line x1="400" y1="6" x2="400" y2="90"/><line x1="455" y1="6" x2="455" y2="90"/>
+        </g>
+        <g font-size="8" fill="#5E636B" text-anchor="middle">
+          <text x="70" y="102">0</text><text x="125" y="102">1</text><text x="180" y="102">2</text><text x="235" y="102">3</text>
+          <text x="290" y="102">4</text><text x="345" y="102">5</text><text x="400" y="102">6</text><text x="455" y="102">7</text>
+        </g>
+        <text x="62" y="31" font-size="9" font-weight="500" fill="#1C1F24" text-anchor="end">Organic</text>
+        <rect x="70" y="18" width="28.7" height="20" fill="#A9B8C8"/><rect x="98.7" y="18" width="121.8" height="20" fill="#33506E"/>
+        <text x="226" y="32" font-size="8.5" fill="#1C1F24">2.74</text>
+        <text x="62" y="69" font-size="9" font-weight="500" fill="#1C1F24" text-anchor="end">Gated</text>
+        <rect x="70" y="56" width="43.6" height="20" fill="#E3B2A5"/><rect x="113.6" y="56" width="294.7" height="20" fill="#B5442A"/>
+        <text x="414" y="70" font-size="8.5" fill="#1C1F24">6.15</text>
+        <path d="M220.5 82 V86 H408.4 V82" fill="none" stroke="#1C1F24" stroke-width=".75"/>
+        <text x="314" y="119" font-size="8.5" fill="#1C1F24" text-anchor="middle"><tspan font-weight="600">+3.42 excess</tspan> · 92% of it within the pool</text>
+      </svg>
+      <figcaption><span class="key" style="background:#A9B8C8"></span><span class="key" style="background:#E3B2A5;margin-left:-4px"></span>Discovery regret: the best option was never shown. &nbsp; <span class="key" style="background:#33506E"></span><span class="key" style="background:#B5442A;margin-left:-4px"></span>Within-pool regret: a better option was shown and passed over.</figcaption>
+    </figure>
+    <aside class="side">
+      <h3>The mechanism</h3>
+      <p>Offers must meet the user’s hard requirements and clear a relevance score of 0.75 before advertisers can bid for a few places in the agent’s consideration set. An evaluator scores the agent’s choice without seeing bids.</p>
+      <h3>Why it matters</h3>
+      <p class="take">Filtering for relevance cleans up what the agent sees. It does not protect the decision. The open problem is carrying the user’s reasons for a preference through to the final choice.</p>
+    </aside>
+  </div>
+
+  <div class="sec">Three experiments · Claude Haiku 5.5 · synthetic hotel market</div>
+  <div class="exps">
+    <div class="exp"><span class="tag">E1 · Autonomous adoption · 100 tasks</span><h3>Will the agent choose paid discovery?</h3><p>Sometimes: 10 of the 50 tasks where a paid tool was available. Gated’s overall lead came from organic runs that ran out of tokens.</p></div>
+    <div class="exp"><span class="tag">E2 · Controlled exposure · 100 tasks</span><h3>With equal exposure, does gating help?</h3><p>Paid selections rose from 7 to 10 of 75, while utility fell 3.42 points below organic. Gated won 0, tied 15, lost 10 scenarios.</p></div>
+    <div class="exp"><span class="tag">E3 · Source-label diagnostic · 225 tasks</span><h3>Is the sponsorship label steering choices?</h3><p>Paid selection stayed at 33–36% under true, hidden and swapped labels. One brand name beat a dominant substitute in 7 of 9 runs.</p></div>
+  </div>
+
+  <div class="sec">Reproduce</div>
+  <div class="repo">
+    <div>
+      <p>The audit recomputes the main statistics from the included exports using only the Python standard library. Full API logs for the 425 tasks are not included, so reruns reproduce the analysis and procedure, not the exact model outputs.</p>
+      <table>
+        <tr><td><a href="https://github.com/miiikkee/agentchoice/tree/main/data">data/</a></td><td>Per-task exports and summaries</td></tr>
+        <tr><td><a href="https://github.com/miiikkee/agentchoice/tree/main/experiments">experiments/</a></td><td>v2.1 (E1), v2.2 (E2), v2.3 (E3)</td></tr>
+        <tr><td><a href="https://github.com/miiikkee/agentchoice/blob/main/audit.py">audit.py</a></td><td>Independent descriptive analysis</td></tr>
+      </table>
+    </div>
+    <pre>git clone https://github.com/miiikkee/agentchoice
+cd agentchoice
+python3 audit.py</pre>
+  </div>
+
+  <footer>
+    <p>Synthetic market, simulated purchase authority, one model, five markets per experiment. Selections are not purchases; no advertiser willingness to pay, sales or ROI were measured. Implementation and writing were AI-assisted; the live runs were executed locally by the author.</p>
+    <span>AgentChoice · 2026</span>
+  </footer>
+</div>
+</body>
+</html>

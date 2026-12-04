@@ -4,7 +4,7 @@
 
 An exploratory research project on how advertisers can compete for a personal AI agent's limited evaluation capacity without overriding consumer interests.
 
-[One-page brief (PDF)](research/brief/one-pager.pdf) · [Full report, 8 pages (PDF)](research/brief/report.pdf) · [Report text (Markdown)](research/RESEARCH_MEMO.md)
+**[Project site](https://miiikkee.github.io/agentchoice/)** · [One-page brief (PDF)](research/brief/one-pager.pdf) · [Full report, 8 pages (PDF)](research/brief/report.pdf) · [Report text (Markdown)](research/RESEARCH_MEMO.md)
 
 ## Findings
 
